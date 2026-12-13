@@ -1,0 +1,46 @@
+[package]
+name = "rust-hello"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "A hello-world Android app written in pure Rust with Slint"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+slint = { version = "1.19.1", features = ["backend-android-activity-06"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[package.metadata.android]
+package = "com.doug.rusthello"
+apk_name = "rust-hello"
+build_targets = ["aarch64-linux-android"]
+use_aapt2 = true
+include_cplusplus_shared = true
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 35
+
+[package.metadata.android.application]
+label = "Rust Hello"
+has_code = false
+
+[[package.metadata.android.application.activity]]
+name = "android.app.NativeActivity"
+exported = true
+config_changes = "orientation|keyboardHidden|screenSize"
+
+[[package.metadata.android.application.activity.meta_data]]
+name = "android.app.lib_name"
+value = "rust_hello"
+
+[[package.metadata.android.application.activity.intent_filter]]
+actions = ["android.intent.action.MAIN"]
+categories = ["android.intent.category.LAUNCHER"]
