@@ -5,6 +5,7 @@
 //! Kotlin UI code in this project.
 
 slint::slint! {
+    #[edition = "1.19"]
     export component HelloWindow inherits Window {
         title: "Rust Hello";
         width: 360px;

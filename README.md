@@ -39,6 +39,12 @@ It covers essentially every current physical Android phone and keeps CI
 builds quick. Add `x86_64-linux-android` or `armv7-linux-androideabi` to
 `build_targets` in `Cargo.toml` for emulators or older 32-bit devices.
 
+## Signing
+
+`release.keystore` is a public **demo** key (password `android`) so that CI can
+produce a signed release APK. Do not use it for a real app — generate your own
+key and keep it secret.
+
 ## License
 
 The app source in this repository is available under the MIT license. Slint
